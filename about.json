@@ -1,0 +1,11 @@
+{
+  "features": [
+    "WACC from equity and debt values, the cost of debt and the tax rate",
+    "Cost of equity by CAPM with an optional size premium, or a direct figure",
+    "Weight, cost and contribution of each part of the capital structure",
+    "Grid of WACC by beta and debt weight",
+    "Ready to paste into the discount rate of a DCF"
+  ],
+  "how": "Cost of equity is `rf + beta x ERP + size premium`. WACC is `E/V x Re + D/V x Rd x (1 - t)`, where `V = E + D`. Debt is taxed at `(1 - t)` because interest is deductible.",
+  "topics": ["wacc", "capm", "valuation", "investing", "finance-tools"]
+}

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" style="--accent:#7c3aed">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WACC Calculator · Free Open-Source Calculator</title>
+<meta name="description" content="Weighted average cost of capital with CAPM, ready for your DCF.">
+<meta property="og:title" content="WACC Calculator">
+<meta property="og:description" content="Weighted average cost of capital with CAPM, ready for your DCF.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://essa-shakeel.github.io/wacc-calculator/">
+<meta property="og:image" content="https://essa-shakeel.github.io/wacc-calculator/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://essa-shakeel.github.io/wacc-calculator/assets/og.png">
+<meta name="theme-color" content="#7c3aed">
+<meta name="author" content="Essa Shakeel">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%237c3aed'/%3E%3Ctext x='16' y='22' font-size='17' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3E$%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>
+  <span class="tag">#56 · Investing</span>
+  <a class="gh" href="https://github.com/Essa-Shakeel/wacc-calculator">View source on GitHub</a>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <h1>WACC Calculator</h1>
+    <p class="lead">Weighted average cost of capital with CAPM, ready for your DCF.</p>
+  </section>
+
+  <div class="grid">
+    <form id="inputs" class="card" autocomplete="off" onsubmit="return false">
+      <h2>Your numbers</h2>
+      <p class="muted">Use market values where you have them. The example is a mid-cap Canadian industrial with $7.6 billion of equity and $1.9 billion of debt.</p>
+      <div class="row">
+        <label class="field"><span>Equity value ($M)</span><input type="number" name="equity" value="7600" min="0" step="any"><small>Market capitalisation.</small></label>
+        <label class="field"><span>Debt value ($M)</span><input type="number" name="debt" value="1900" min="0" step="any"><small>Book value is fine if market value is not known.</small></label>
+      </div>
+      <div class="row">
+        <label class="field"><span>Pre-tax cost of debt (%)</span><input type="number" name="rd" value="6.25" min="0" step="any"></label>
+        <label class="field"><span>Tax rate (%)</span><input type="number" name="tax" value="26.5" min="0" max="100" step="any"><small>Combined federal and Ontario general rate.</small></label>
+      </div>
+      <h3>Cost of equity</h3>
+      <div class="row">
+        <label class="field"><span>Method</span>
+          <select name="method">
+            <option value="capm">CAPM</option>
+            <option value="direct">Direct figure</option>
+          </select>
+        </label>
+        <label class="field"><span>Direct cost of equity (%)</span><input type="number" name="direct" value="9.35" min="0" step="any"><small>Used only with the direct method.</small></label>
+      </div>
+      <div class="row">
+        <label class="field"><span>Risk-free rate (%)</span><input type="number" name="rf" value="3.3" step="any"></label>
+        <label class="field"><span>Beta</span><input type="number" name="beta" value="1.1" step="any"></label>
+        <label class="field"><span>Equity risk premium (%)</span><input type="number" name="erp" value="5.5" step="any"></label>
+      </div>
+      <label class="field"><span>Size premium (%)</span><input type="number" name="size" value="0" step="any"><small>Optional add-on for small companies.</small></label>
+    </form>
+    <section id="results" class="card" aria-live="polite">
+      <h2>Results</h2>
+      <div id="kpis" class="kpis"></div>
+      <p class="note" id="verdict"></p>
+      <h3>How the WACC is built</h3>
+      <div id="table"></div>
+      <div class="chart short"><canvas id="chart" role="img" aria-label="Donut chart of equity and debt as a share of total capital"></canvas></div>
+      <h3>WACC by beta and debt weight</h3>
+      <div id="sens"></div>
+    </section>
+  </div>
+
+  <section class="card how">
+    <h2>How it works</h2>
+    <p>WACC is the average cost of the money a company uses, weighted by how much of each it has: <code>WACC = E/V x Re + D/V x Rd x (1 - t)</code>, where <code>V = E + D</code>.</p>
+    <p>The cost of equity uses CAPM: <code>Re = rf + beta x ERP + size premium</code>. The risk-free rate is the long Government of Canada yield, and the equity risk premium is the extra return investors expect over it. Beta measures how much the stock moves with the market.</p>
+    <p>Debt is taken at its pre-tax cost, <code>Rd</code>, and reduced by the tax shield <code>(1 - t)</code>, because interest is deductible. Equity has no tax shield, so it enters at its full cost.</p>
+    <p>The grid shows WACC at each beta and debt weight, with the same debt cost and tax rate. A higher beta or more debt at this cost changes the answer, so check the grid before you pick a discount rate.</p>
+    <p>Limits: weights should use market values where possible. The CAPM inputs are estimates, and the size premium is a judgement. Figures are editable; verify the risk-free rate and tax rate for the current year. Use the result as the discount rate in a DCF.</p>
+  </section>
+</main>
+<footer class="foot"><div class="wrap">
+  Built by <a href="https://www.essashakeel.com">Essa Shakeel</a> ·
+  <a href="https://github.com/Essa-Shakeel/wacc-calculator">Source code (MIT)</a> ·
+  Part of <a href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>, 100 free open-source money tools.<br>
+  Educational tool, not financial advice. Runs 100% in your browser: nothing you type is sent anywhere.
+</div></footer>
+</body>
+</html>
